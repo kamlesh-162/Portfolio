@@ -1,398 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KS_Projects</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="/img/arr.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Kamlesh Shinde</title>
+  <meta name="description" content="Projects built by Kamlesh Shinde — Full Stack Developer & Computer Engineering Student.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="img/arr.png" type="image/x-icon">
 </head>
-
 <body>
-   <div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-<div class="scroll-progress"></div>
 
-    <!-- ================= NAVBAR ================= -->
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"   id="cursorDot"  aria-hidden="true"></div>
+  <div class="cursor-ring"  id="cursorRing" aria-hidden="true"></div>
 
-      <header>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header id="main-header">
     <div class="nav-inner">
-         <a href="index.html" class="logo">
-        <img src="img/arr.png" alt="Kamlesh">
-        <span>Kamlesh</span>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html">About</a></li>
-          <li><a href="index.html">Skills</a></li>
-          <li><a href="index.html#education">Education</a></li>
-        </ul>
-      </nav>
-      <a href="#contactpro" class="nav-cta">Let's Talk</a>
-      <button class="menu-toggle">☰</button>
+      <a href="index.html" class="logo">
+        <img src="img/kamleshlogo.png" alt="KS">
+       
+      </a>
+      <div class="ref">
+        <nav id="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#education">Education</a></li>
+          </ul>
+        </nav>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        <button class="menu-toggle" >O</button>
+
+      </div>
     </div>
   </header>
-    <!-- ================= PROJECT PAGE ================= -->
 
-    <main>
+  <main class="mainp">
 
-        <!-- Project Hero -->
-        <section class="projects-hero">
-            <div class="wrap">
-                <h1>
-                    Projects I've built.
-                </h1>
-                <p>
-                    A collection of web applications,
-                    AI-powered solutions, and projects
-                    I've worked on while learning and building.
-                </p>
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="projects-hero">
+      <div class="wrap">
+        
+        <h1>Projects I've built.</h1>
+        <p>A collection of web applications, AI-powered solutions, and projects
+          I've worked on while learning and growing as a developer.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ GRID ═══════════════ -->
+    <section class="projects-page reveal">
+      <div class="wrap">
+        <div class="projects-grid">
+
+          <!-- 01 -->
+          <article class="project-box">
+            <div class="project-box-top">
+              <span class="project-number">01</span>
+              <span class="project-role">AI / Full Stack</span>
             </div>
-        </section>
-        <!-- ================= PROJECTS ================= -->
-        <section class="projects-page">
-            <div class="wrap">
-                <div class="projects-grid">
-                    <!-- ================= PROJECT 01 ================= -->
-                    <article class="project-box">
-                        <div class="project-box-top">
-                            <span class="project-number">
-                                01
-                            </span>
-                            <span class="project-role">
-                                AI / Full Stack 
-                            </span>
-                        </div>
-                        <div class="project-content">
-                            <h2>
-                              <strong> Yukti</strong>-AI Engineering Intelligence
-                            </h2>
-                            <p>
-                                Yukti is a state-of-the-art AI Engineering 
-                                Intelligence Operating System built for modern
-                                 engineering teams. It solves the frustration 
-                                 of drowning in complexity, technical debt, 
-                                 and invisible architecture risks.
-                            </p>
-                        </div>
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>TypeScript</span>
-                            <span>FastAPI</span>
-                            <span>PostgreSQL</span>
-                            <span>Vector Database</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/optimusprimeleader345/Yukti.git"
-                               class="btn btn-primary">
-                                GitHub →
-                            </a>
-                            <a href="https://yukti-pi.vercel.app/"
-                               class="btn btn-ghost">
-                                Live Demo →
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ================= PROJECT 02 ================= -->
-
-                    <article class="project-box">
-                        <div class="project-box-top">
-                            <span class="project-number">
-                                02
-                            </span>
-                            <span class="project-role">
-                                Full Stack 
-                            </span>
-                        </div>
-                        <div class="project-content">
-                            <h2>
-                                Farmer Management System
-                            </h2>
-                            <p>
-                              A web-based Farm Management System
-                               developed using Python
-                               Flask and SQLAlchemy. The project helps farmers 
-                               manage and sell agro products online.
-                            </p>
-                        </div>
-                        <div class="project-tech">
-                            <span>Python Flask</span>
-                            <span>MySQL</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/kamlesh-162/Farmer-managment-system"
-                               class="btn btn-primary">
-                                GitHub →
-                            </a>
-                            <a href="https://farmer-managment-system.onrender.com"
-                               class="btn btn-ghost">
-                                Live Demo →
-                            </a>
-                        </div>
-                    </article>
-                    <!-- ================= PROJECT 02 ================= -->
-
-                    <article class="project-box">
-                        <div class="project-box-top">
-                            <span class="project-number">
-                                03
-                            </span>
-                            <span class="project-role">
-                               Web Development
-                            </span>
-                        </div>
-                        <div class="project-content">
-                            <h2>
-                                Startup Adviser System
-                            </h2>
-                            <p>
-                                A web application designed to
-                                provide business ideas and startup
-                                guidance to aspiring entrepreneurs.
-                            </p>
-                        </div>
-                        <div class="project-tech">
-                            <span>PHP</span>
-                            <span>MySQL</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://www.github.com/kamlesh-162/"
-                               class="btn btn-primary">
-                                GitHub →
-                            </a>
-                            
-                        </div>
-                    </article>
-
-                    <!-- ================= PROJECT 03 ================= -->
-
-                    <article class="project-box project-box-wide">
-                        <div class="project-box-top">
-                            <span class="project-number">
-                                04
-                            </span>
-                            <span class="project-role">
-                               Full Stack Developer
-                            </span>
-                        </div>
-                        <div class="project-content">
-                            <h2>
-                                Movies recomendation system
-                            </h2>
-                            <p>
-                               This project is a content-based
-                                Movie Recommendation System built
-                                 using Python and Machine Learning 
-                                 techniques. It recommends movies 
-                                 based on similarity between movie features.
-                            </p>
-                        </div>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Pandas & NumPy</span>
-                            <span>Scikit-learn</span>
-                            <span>Streamlit</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/kamlesh-162/movie-recommender"
-                               class="btn btn-primary">
-                                GitHub →
-                            </a>
-                            <a href="https://movie-recommender-gspysagwtxptgvrae6zuqh.streamlit.app/"
-                               class="btn btn-ghost">
-                                Live Demo →
-                            </a>
-                        </div>
-                    </article>
-                   
-                    <article class="project-box project-box-wide">
-                        <div class="project-box-top">
-                            <span class="project-number">
-                                05
-                            </span>
-                            <span class="project-role">
-                               Full Stack Developer
-                            </span>
-                        </div>
-                        <div class="project-content">
-                            <h2>
-                                AI Q&amp;A Chatbot
-                            </h2>
-                            <p>
-                                An AI-powered chatbot that uses
-                                LLM workflows to answer user queries
-                                and provide conversational responses.
-                            </p>
-                        </div>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>LangChain</span>
-                            <span>Streamlit</span>
-                            <span>Hugging Face</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://www.github.com/kamlesh-162/"
-                               class="btn btn-primary">
-                                GitHub →
-                            </a>
-                            
-                        </div>
-                    </article>
-                </div>
+            <div class="project-content">
+              <h2>Yukti — AI Engineering Intelligence</h2>
+              <p>A state-of-the-art AI Engineering Intelligence OS built for modern engineering teams. Solves the frustration of drowning in complexity, technical debt, and invisible architecture risks.</p>
             </div>
-        </section>
-        <!-- ================= CTA ================= -->
-        <!-- Main Get In Touch Section -->
-<section class="section reveal" id="contactpro">
-    <div class="wrap">
-      <div class="contact-panel">
-        <div>
-          <span class="eyebrow">Get In Touch</span>
-          <h2>Let's build something together.</h2>
-          <p> I'm open to internships, opportunities, collaborations,
-            and interesting projects. Feel free to reach out.</p>
+            <div class="project-tech">
+              <span>React</span>
+              <span>TypeScript</span>
+              <span>FastAPI</span>
+              <span>PostgreSQL</span>
+              <span>Vector DB</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/optimusprimeleader345/Yukti.git" class="btn btn-primary" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://yukti-pi.vercel.app/" class="btn btn-ghost" target="_blank" rel="noopener">Live Demo →</a>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="project-box">
+            <div class="project-box-top">
+              <span class="project-number">02</span>
+              <span class="project-role">Full Stack</span>
+            </div>
+            <div class="project-content">
+              <h2>Farmer Management System</h2>
+              <p>A web-based Farm Management System built with Python Flask and SQLAlchemy. Helps farmers manage and sell agro products online with secure auth and CRUD operations.</p>
+            </div>
+            <div class="project-tech">
+              <span>Python Flask</span>
+              <span>MySQL</span>
+              <span>HTML</span>
+              <span>CSS</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/kamlesh-162/Farmer-managment-system" class="btn btn-primary probtn" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://farmer-managment-system.onrender.com" class="btn btn-ghost probtn" target="_blank" rel="noopener">Live Demo →</a>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="project-box">
+            <div class="project-box-top">
+              <span class="project-number">03</span>
+              <span class="project-role">Web Development</span>
+            </div>
+            <div class="project-content">
+              <h2>Startup Adviser System</h2>
+              <p>A web application providing business ideas and startup guidance to aspiring entrepreneurs, with dynamic content and database integration.</p>
+            </div>
+            <div class="project-tech">
+              <span>PHP</span>
+              <span>MySQL</span>
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://www.github.com/kamlesh-162/" class="btn btn-primary" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="project-box">
+            <div class="project-box-top">
+              <span class="project-number">04</span>
+              <span class="project-role">Machine Learning</span>
+            </div>
+            <div class="project-content">
+              <h2>Movie Recommendation System</h2>
+              <p>A content-based Movie Recommendation System using Python and ML techniques. Recommends movies based on feature similarity with an interactive Streamlit UI.</p>
+            </div>
+            <div class="project-tech">
+              <span>Python</span>
+              <span>Scikit-learn</span>
+              <span>Pandas</span>
+              <span>Streamlit</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/kamlesh-162/movie-recommender" class="btn btn-primary" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://movie-recommender-gspysagwtxptgvrae6zuqh.streamlit.app/" class="btn btn-ghost" target="_blank" rel="noopener">Live Demo →</a>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="project-box">
+            <div class="project-box-top">
+              <span class="project-number">05</span>
+              <span class="project-role">AI / LLM</span>
+            </div>
+            <div class="project-content">
+              <h2>AI Q&amp;A Chatbot</h2>
+              <p>An AI-powered chatbot that uses LLM workflows to answer user queries and provide intelligent conversational responses using LangChain and Hugging Face.</p>
+            </div>
+            <div class="project-tech">
+              <span>Python</span>
+              <span>LangChain</span>
+              <span>Streamlit</span>
+              <span>Hugging Face</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://www.github.com/kamlesh-162/" class="btn btn-primary" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+          </article>
+
         </div>
-       <div class="contact-links">
+      </div>
+    </section>
 
-    <!-- Gmail -->
-    <a href="mailto:kamleshshinde162@gmail.com" class="contact-link">
-        <span class="contact-icon">✉</span>
+    <!-- ═══════════════ CONTACT CTA ═══════════════ -->
+   <section class="section reveal " id="contact">
+    <div class="wrap cwrap">
+      <div class="contact-panel">
+        <div class="contact-panel-inner">
+          <!-- Left: text + links -->
+          <div class="contact-text">
+            <span class="cont">Get In Touch</span>
+            <h2>Let's build something together.</h2>
+            <p>I'm open to internships, collaborations, and interesting projects.
+              Feel free to reach out — I'd love to connect.</p>
 
-        <span class="email-desktop">
-            kamleshshinde162@gmail.com
-        </span>
+            <div class="contact-links">
 
-        <span class="email-mobile">
-            Gmail
-        </span>
-    </a>
+              <a href="mailto:kamleshshinde162@gmail.com" class="contact-link" id="contact-gmail">
+                <span class="contact-icon"><img src="img/mail.png" alt=""></span>
+                <span class="email-desktop">kamleshshinde162@gmail.com</span>
+                <span class="email-mobile">Gmail</span>
+              </a>
 
+              <a href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/" class="contact-link" target="_blank" rel="noopener" id="contact-linkedin">
+                <span class="contact-icon"><img src="img/in.png" alt=""></span>
+                LinkedIn
+              </a>
 
-    <!-- LinkedIn -->
-    <a
-        href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/"
-        class="contact-link"
-        target="_blank"
-    >
-        <span class="contact-icon">In</span>
-        LinkedIn
-    </a>
+              <a href="https://github.com/kamlesh-162/" class="contact-link" target="_blank" rel="noopener" id="contact-github">
+                <span class="contact-icon"><img src="img/gith.png" alt=""></span>
+                GitHub
+              </a>
 
+              <a href="https://leetcode.com/u/Kamlesh162/" class="contact-link" target="_blank" rel="noopener" id="contact-leetcode">
+                <span class="contact-icon"><img src="img/leet.png" alt=""></span>
+                LeetCode
+              </a>
 
-    <!-- GitHub -->
-    <a
-        href="https://github.com/kamlesh-162/"
-        class="contact-link"
-        target="_blank"
-    >
-        <span class="contact-icon">GIT</span>
-        GitHub
-    </a>
+            </div>
+          </div>
 
-
-    <!-- LeetCode -->
-    <a
-        href="https://leetcode.com/u/Kamlesh162/"
-        class="contact-link"
-        target="_blank"
-    >
-        <span class="contact-icon">L</span>
-        LeetCode
-    </a>
-
-</div>
+          <!-- Right: hand image (hidden on mobile) -->
+          <div class="contact-hand">
+            <img src="img/hand.png" alt="" draggable="false">
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  </main>
+
+  <!-- Dino -->
+  <!-- <div class="dino-outer" id="dinoOuter" role="presentation" aria-hidden="true">
+    <div class="dino-inner" id="dinoInner">
+      <img id="dino" src="img/Dion/T1.png" alt="" class="dino" draggable="false">
+    </div>
+  </div> -->
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
   
-</main>
-    <div class="dino-outer" id="dinoOuter">
-     <div class="dino-inner" id="dinoInner">
+<footer  class="site-footer">
+   
+  <div class="footer-logo">
+      <img src="img/kamleshlogo.png" alt="Kamlesh Logo">
+ </div>
+  <div class="footer-content">
 
-        <img
-        src="img/Dion/T1.png"
-        id="dino"
-        class="dino"
-        alt="Running dinosaur"
-        />
+    
 
+    <!-- Center: Information -->
+    <div class="footer-info">
+      <strong>Kamlesh Shinde</strong>
+      <p>Computer Engineering Student · Full Stack Developer</p>
+     <div class="footer-right">
+       <div class="footer-socials">
+        <a href="https://www.github.com/kamlesh-162" target="_blank" rel="noopener" class="footer-social" aria-label="GitHub">
+          <img src="img/github (1).png" alt="GitHub">
+        </a>
+
+        <a href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/" target="_blank" rel="noopener" class="footer-social" aria-label="LinkedIn">
+          <img src="img/linkedin (1).png" alt="LinkedIn">
+        </a>
+
+        <a href="https://leetcode.com/u/kamlesh162/" target="_blank" rel="noopener" class="footer-social" aria-label="LeetCode">
+          <img src="img/icons8-leetcode-24.png" alt="LeetCode">
+        </a>
+
+        <a href="mailto:kamleshshinde162@gmail.com" class="footer-social" aria-label="Email">
+          <img src="img/email.png" alt="Email">
+        </a>
+       </div>
+
+       <a href="#home" class="footer-back">Back to top ↑</a>
      </div>
+       <div class="footer-bottom">
+        © 2026 Kamlesh Shinde
+       </div>
     </div>
 
+   
+   
 
-    <!-- ================= FOOTER ================= -->
+  </div>
 
-    <footer class="footer">
-        <div class="wrap">
-            <div class="footer-content">
-               
-                     <div class="footer-socials">
+  
+</footer>
+  <section class="reveal-section">
+  <h1>Kamlesh</h1>
+  
+  </section>
 
-                <a
-                    href="https://www.github.com/kamlesh-162"
-                    target="_blank"
-                    class="footer-social instagram"
-                    aria-label="github"
-                >
-                     <img src="img/github (1).png" alt="email" class="logo">
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/"
-                    target="_blank"
-                    class="footer-social linkedin"
-                    aria-label="LinkedIn"
-                >
-                    <img src="img/linkedin (1).png" alt="email" class="logo">
-
-                </a>
-
-                <a
-                    href="https://leetcode.com/u/kamlesh162/"
-                    target="_blank"
-                    class="footer-social leetcode"
-                    aria-label="LeetCode"
-                >
-                  <img src="img/icons8-leetcode-24.png" alt="email" class="logo">
-
-                </a>
-
-                <a
-                    href="mailto:kamleshshinde162@gmail.com"
-                    class="footer-social email"
-                    aria-label="Email"
-                >
-                   <img src="img/email.png" alt="email" class="logo">
-
-                </a>
-
-            </div>
-             <div class="footer-info">
-                    <strong>
-                        Kamlesh Shinde
-                    </strong>
-                    <p>
-                        Computer Engineering Student
-                        · Full Stack Developer
-                    </p>
-                </div>
-                <a href="index.html">
-                    Back to Home ↑
-                </a>
-            </div>
-            <div class="footer-bottom">
-                © 2026 Kamlesh Shinde
-            </div>
-        </div>
-    </footer>
- <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>

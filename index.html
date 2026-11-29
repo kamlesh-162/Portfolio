@@ -3,121 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kamlesh Shinde_Portfolio</title>
-  <meta name="description" content="Kamlesh Shinde — Computer Engineering Student and Full Stack Developer.">
+  <title>Kamlesh Shinde — Full Stack Developer</title>
+  <meta name="description" content="Kamlesh Shinde — Computer Engineering Student & Full Stack Developer building responsive web apps and AI-powered solutions.">
   <meta name="google-site-verification" content="google91432b422ffb146b.html">
+
+  <!-- Inter font — same as Plane.so -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <link rel="shortcut icon" href="img/arr.png" type="image/x-icon">
 </head>
 <body>
-  <div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-<div class="scroll-progress"></div>
 
-  <!-- Header -->
-  <header>
+  <!-- Scroll Progress Bar -->
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"   id="cursorDot"  aria-hidden="true"></div>
+  <div class="cursor-ring"  id="cursorRing" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header id="main-header">
     <div class="nav-inner">
-      <div class="logo"><img src="img/arr.png" alt="kamlesh"><abbr title="Kamlesh Portfolio" style="text-decoration: none;">My<span>Portfolio</span></abbr></div>
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-        </ul>
-      </nav>
-      <a href="#contact" class="nav-cta"><abbr abbr title="Contact" style="text-decoration: none;">Let's Talk</abbr></a>
-      <button class="menu-toggle">☰</button>
+      <!-- Logo -->
+      <a href="#home" class="logo">
+        <img src="img/kamleshlogo.png" alt="KS">
+        
+      </a>
+
+      <!-- Nav -->
+      <div class="ref">
+        <nav id="main-nav">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+          </ul>
+        </nav>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- ═══════════════ HERO ═══════════════ -->
+<main class="mainp"> 
   <section class="hero" id="home">
-    <div class="hero-fade"></div>
-    <div class="center">
     <div class="wrap">
-      <span class="hero-tag">
-        Hello, I'm Kamlesh
-        <span class="cursor"></span>
-      </span>
-      <h1>Creative Developer</h1>
-      <div class="hero-role">Computer Engineering Student <span>. Full Stack Developer</span></div>
-      <div class="hero-desc"> Building responsive web applications
-                              and AI-powered solutions.</div>
 
-         <div class="hero-art">
-           <img src="bg.svg" alt="Developer Illustration">
-          </div>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Work</a>
-            <a href="resume.pdf" class="btn btn-ghost js-view" target="_blank">View Resume </a>
-          </div>
-        </div>
+   
+
+      <!-- Eyebrow tag -->
+      <span class="hero-tag">Computer Engineering Student</span>
+
+      <!-- Main heading — Plane uses big bold -->
+      <h1>
+        Building web apps<br>
+        and AI-powered solutions
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-role">
+        Full Stack Developer
+        <span>· Pune, India</span>
+      </p>
+
+      <!-- Description -->
+      <p class="hero-desc">
+        I design and develop responsive web applications with clean code,
+        reliable backends, and thoughtful user interfaces.
+      </p>
+
+      <!-- Illustration -->
+      <!-- <div class="hero-art" aria-hidden="true">
+        <img src="bg.svg" alt="Developer Illustration" loading="lazy">
+      </div> -->
+
+      <!-- CTA — Plane: black primary + outlined secondary -->
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="img/resume103.pdf" class="btn btn-ghost js-view" target="_blank" rel="noopener">View Resume →</a>
+      </div>
     </div>
-    <div class="scroll-cue">
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue" aria-hidden="true">
       <span>Scroll</span>
       <div class="line"></div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section class="section reveal" id="about">
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section class="section reveal about " id="about">
     <div class="wrap">
-      <div class="section-head">
+      <p class="abh">Overview</p>
+      <div class="section-head about-head">
         <div>
-          <span class="eyebrow">Overview</span>
-          <h2 class="section-title">A little about Me.</h2>
+          <h2 class="section-title about-title">A little about me.</h2>
+          <p class="section-note about-note">My background, what I do, and what drives me.</p>
         </div>
-        <div class="section-note">A brief look into my professional background and what I do.</div>
       </div>
+
       <div class="about-grid">
+        <!-- Copy -->
         <div class="about-copy">
-          <p> I'm Kamlesh, a Computer Engineering student and
-                    aspiring Full Stack Developer with a strong interest
-                    in building practical web applications and
-                    AI-powered solutions.</p>
-          <p>  I enjoy working across the
-                    <strong>frontend</strong> and
-                    <strong>backend</strong>, with a focus on clean,
-                    responsive interfaces, reliable backend systems,
-                    and solving real-world problems through technology.</p>
           <p>
-                    Currently, I'm strengthening my skills in
-                    <strong>Data Structures, Web Development,
-                    Backend Development, and AI</strong> while
-                    building projects and preparing for opportunities
-                    in the software industry.
+            I'm <strong>Kamlesh</strong>, a Computer Engineering student and aspiring
+            Full Stack Developer with a strong interest in building practical web
+            applications and AI-powered solutions.
           </p>
-        <div class="badge">Open to new opportunities</div>
+          <p>
+            I enjoy working across the <strong>frontend</strong> and
+            <strong>backend</strong> — with a focus on clean, responsive interfaces,
+            reliable backend systems, and solving real-world problems through technology.
+          </p>
+          <p>
+            Currently strengthening my skills in <strong>Data Structures, Web
+            Development, Backend Development, and AI</strong> while building projects
+            and preparing for opportunities in the software industry.
+          </p>
+         
         </div>
+
+        <!-- Profile photo -->
         <div>
           <div class="js-profile">
-             <img  class="js-pro" src="img/bcspiger.png" alt="profile-photo" loading="lazy" >
+            <div class="profile-frame">
+              <img class="js-pro" src="img/bcspiger.png" alt="Kamlesh Shinde" loading="lazy">
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills Section -->
+  <!-- ═══════════════ SKILLS ═══════════════ -->
   <section class="section reveal" id="skills">
     <div class="wrap">
       <div class="section-head">
         <div>
           <span class="eyebrow">Expertise</span>
-          <h2 class="section-title">My Skills</h2>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
         </div>
+        <p class="section-note">The tools and frameworks I work with.</p>
       </div>
+
       <div class="skills-grid">
 
         <div class="skill-cell">
-                <div class="skill-card-top">
-                    <span class="skill-number">01</span>
-                    <span class="skill-icon">&lt;/&gt;</span>
-                </div>
+          <div class="skill-card-top">
+            <span class="skill-number">01</span>
+            <span class="skill-icon">&lt;/&gt;</span>
+          </div>
           <h3>Frontend</h3>
           <div class="tag-row">
             <span class="tag">HTML</span>
@@ -129,61 +169,60 @@
 
         <div class="skill-cell">
           <div class="skill-card-top">
-                    <span class="skill-number">02</span>
-                    <span class="skill-icon">{ }</span>
-                </div>
+            <span class="skill-number">02</span>
+            <span class="skill-icon">{ }</span>
+          </div>
           <h3>Backend</h3>
           <div class="tag-row">
-                   <span class="tag">Python</span>
-                    <span class="tag">Flask</span>
-                    <span class="tag">PHP</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">MongoDB</span>
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">MongoDB</span>
           </div>
         </div>
 
         <div class="skill-cell">
-             <div class="skill-card-top">
-                    <span class="skill-number">03</span>
-                    <span class="skill-icon">AI</span>
-                </div>
+          <div class="skill-card-top">
+            <span class="skill-number">03</span>
+            <span class="skill-icon">AI</span>
+          </div>
           <h3>AI &amp; Data</h3>
           <div class="tag-row">
-                    <span class="tag">LangChain</span>
-                    <span class="tag">Streamlit</span>
-                    <span class="tag">Scikit-learn</span>
-                    <span class="tag">Pandas</span>
-                    <span class="tag">NumPy</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
           </div>
         </div>
-        
+
         <div class="skill-cell">
           <div class="skill-card-top">
-                    <span class="skill-number">04</span>
-                    <span class="skill-icon">⚙</span>
-                </div>
+            <span class="skill-number">04</span>
+            <span class="skill-icon">☁</span>
+          </div>
           <h3>Cloud</h3>
           <div class="tag-row">
-                    <span class="tag">Versal</span>
-                    <span class="tag">Railway</span>
-                    <span class="tag">Strealit</span>
-                    <span class="tag">Render</span>
-                    <span class="tag">Docker</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Railway</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Render</span>
+            <span class="tag">Docker</span>
           </div>
         </div>
-        
+
         <div class="skill-cell">
           <div class="skill-card-top">
-                    <span class="skill-number">05</span>
-                    <span class="skill-icon">+-</span>
-                </div>
+            <span class="skill-number">05</span>
+            <span class="skill-icon">++</span>
+          </div>
           <h3>Other</h3>
           <div class="tag-row">
-                    <span class="tag">C/C++</span>
-                    <span class="tag">Java</span>
-                    <span class="tag">DSA</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Git-Github</span>
+            <span class="tag">C/C++</span>
+            <span class="tag">Java</span>
+            <span class="tag">DSA</span>
+            <span class="tag">Git / GitHub</span>
           </div>
         </div>
 
@@ -191,7 +230,7 @@
     </div>
   </section>
 
-  <!-- Projects Section -->
+  <!-- ═══════════════ PROJECTS ═══════════════ -->
   <section class="section reveal" id="projects">
     <div class="wrap">
       <div class="section-head">
@@ -199,8 +238,11 @@
           <span class="eyebrow">Work</span>
           <h2 class="section-title">Selected Projects</h2>
         </div>
+        <p class="section-note">Things I've built and shipped.</p>
       </div>
+
       <div class="project-list">
+
         <div class="project">
           <div class="project-index">01</div>
           <div>
@@ -208,10 +250,9 @@
             <div class="project-role">Full Stack Developer</div>
           </div>
           <div>
-            <div class="project-desc">A web-based system for managing farmer
-                        records and agricultural products with
-                        secure authentication, CRUD operations,
-                        and database integration.</div>
+            <p class="project-desc">A web-based system for managing farmer records and
+              agricultural products with secure authentication, CRUD operations,
+              and database integration.</p>
             <div class="project-stack">
               <span>Python</span>
               <span>Flask</span>
@@ -219,16 +260,17 @@
             </div>
           </div>
         </div>
+
         <div class="project">
           <div class="project-index">02</div>
           <div>
             <h3 class="project-title">Startup Adviser System</h3>
-            <div class="project-role">Frontend devlopment</div>
+            <div class="project-role">Frontend Development</div>
           </div>
           <div>
-            <div class="project-desc">A web application designed to provide
-                        business ideas and startup guidance
-                        to aspiring entrepreneurs.</div>
+            <p class="project-desc">A web application providing business ideas and
+              startup guidance to aspiring entrepreneurs, with dynamic content and
+              database integration.</p>
             <div class="project-stack">
               <span>PHP</span>
               <span>Tailwind CSS</span>
@@ -236,17 +278,16 @@
             </div>
           </div>
         </div>
+
       </div>
+
       <div class="projects-more">
-        <a href="pro.html" class="view-all-projects">
-            View All Projects →
-        </a>
+        <a href="pro.html" class="view-all-projects">View all projects →</a>
       </div>
     </div>
   </section>
 
-  <!-- Education Section -->
-
+  <!-- ═══════════════ EDUCATION ═══════════════ -->
   <section class="section reveal" id="education">
     <div class="wrap">
       <div class="section-head">
@@ -256,172 +297,141 @@
         </div>
       </div>
 
-        <div class="edu">
+      <div class="edu">
 
-    <div class="edu-row">
-        <div class="edu-date">2023 - 2027</div>
-
-        <div class="edu-what">
+        <div class="edu-row">
+          <div class="edu-date">2023 — 2027</div>
+          <div class="edu-what">
             <h3>B.E. in Computer Engineering</h3>
             <p>Dr. D. Y. Patil College of Engineering, Akurdi, Pune</p>
-            <span class="edu-result">CGPA: 8.69 / 10</span>
+            <span class="edu-result">CGPA 8.69 / 10</span>
+          </div>
         </div>
-    </div>
 
-
-    <div class="edu-row">
-        <div class="edu-date">2021 - 2023</div>
-
-        <div class="edu-what">
+        <div class="edu-row">
+          <div class="edu-date">2021 — 2023</div>
+          <div class="edu-what">
             <h3>Higher Secondary Certificate (HSC)</h3>
-            <p>B. P. Patil College of Science, Pimpalgaon(B)</p>
-            <span class="edu-result">Percentage: 88.17%</span>
+            <p>B. P. Patil College of Science, Pimpalgaon (B)</p>
+            <span class="edu-result">88.17%</span>
+          </div>
         </div>
-    </div>
 
-
-    <div class="edu-row">
-        <div class="edu-date">2019 - 2021</div>
-
-        <div class="edu-what">
+        <div class="edu-row">
+          <div class="edu-date">2019 — 2021</div>
+          <div class="edu-what">
             <h3>Secondary School Certificate (SSC)</h3>
             <p>Gautam Public School, Gautamnagar</p>
-            <span class="edu-result">Percentage: 89.4%</span>
+            <span class="edu-result">89.4%</span>
+          </div>
         </div>
-    </div>
 
-</div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section class="section reveal" id="contact">
-    <div class="wrap">
-      <div class="contact-panel">
-        <div>
-          <span class="eyebrow">Get In Touch</span>
-          <h2>Let's build something together.</h2>
-          <p> I'm open to internships, opportunities, collaborations,
-            and interesting projects. Feel free to reach out.</p>
-        </div>
-        <div class="contact-links">
-
-    <!-- Gmail -->
-    <a href="mailto:kamleshshinde162@gmail.com" class="contact-link">
-        <span class="contact-icon">✉</span>
-
-        <span class="email-desktop">
-            kamleshshinde162@gmail.com
-        </span>
-
-        <span class="email-mobile">
-            Gmail
-        </span>
-    </a>
-
-
-    <!-- LinkedIn -->
-    <a
-        href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/"
-        class="contact-link"
-        target="_blank"
-    >
-        <span class="contact-icon">In</span>
-        LinkedIn
-    </a>
-
-
-    <!-- GitHub -->
-    <a
-        href="https://github.com/kamlesh-162/"
-        class="contact-link"
-        target="_blank"
-    >
-        <span class="contact-icon">GIT</span>
-        GitHub
-    </a>
-
-
-    <!-- LeetCode -->
-    <a
-        href="https://leetcode.com/u/Kamlesh162/"
-        class="contact-link"
-        target="_blank"
-    >
-        <span class="contact-icon">L</span>
-        LeetCode
-    </a>
-
-</div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
- <footer class="footer">
-        <div class="wrap">
-            <div class="footer-content">
-               <div class="footer-content">
-                <div>
-                     <div class="footer-socials">
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section class="section reveal " id="contact">
+    <div class="wrap cwrap">
+      <div class="contact-panel">
+        <div class="contact-panel-inner">
+          <!-- Left: text + links -->
+          <div class="contact-text">
+            <span class="cont">Get In Touch</span>
+            <h2>Let's build something together.</h2>
+            <p>I'm open to internships, collaborations, and interesting projects.
+              Feel free to reach out — I'd love to connect.</p>
 
-                <a
-                    href="https://www.github.com/kamlesh-162"
-                    target="_blank"
-                    class="footer-social instagram"
-                    aria-label="github"
-                >
-                     <img src="img/github (1).png" alt="email" class="logo">
-                </a>
+            <div class="contact-links">
 
-                <a
-                    href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/"
-                    target="_blank"
-                    class="footer-social linkedin"
-                    aria-label="LinkedIn"
-                >
-                    <img src="img/linkedin (1).png" alt="email" class="logo">
+              <a href="mailto:kamleshshinde162@gmail.com" class="contact-link" id="contact-gmail">
+                <span class="contact-icon"><img src="img/mail.png" alt=""></span>
+                <span class="email-desktop">kamleshshinde162@gmail.com</span>
+                <span class="email-mobile">Gmail</span>
+              </a>
 
-                </a>
+              <a href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/" class="contact-link" target="_blank" rel="noopener" id="contact-linkedin">
+                <span class="contact-icon"><img src="img/in.png" alt=""></span>
+                LinkedIn
+              </a>
 
-                <a
-                    href="https://leetcode.com/u/kamlesh162/"
-                    target="_blank"
-                    class="footer-social leetcode"
-                    aria-label="LeetCode"
-                >
-                  <img src="img/icons8-leetcode-24.png" alt="email" class="logo">
+              <a href="https://github.com/kamlesh-162/" class="contact-link" target="_blank" rel="noopener" id="contact-github">
+                <span class="contact-icon"><img src="img/gith.png" alt=""></span>
+                GitHub
+              </a>
 
-                </a>
-
-                <a
-                    href="mailto:kamleshshinde162@gmail.com"
-                    class="footer-social email"
-                    aria-label="Email"
-                >
-                   <img src="img/email.png" alt="email" class="logo">
-
-                </a>
+              <a href="https://leetcode.com/u/Kamlesh162/" class="contact-link" target="_blank" rel="noopener" id="contact-leetcode">
+                <span class="contact-icon"><img src="img/leet.png" alt=""></span>
+                LeetCode
+              </a>
 
             </div>
-                <div class="footer-info">
-                    <strong>Kamlesh Shinde</strong>
-                    <p>
-                        Computer Engineering Student
-                        · Full Stack Developer
-                    </p>
-                </div>
-                <a href="index.html">
-                    Back to Home ↑
-                </a>
-            </div>
-            <div class="footer-bottom">
-                © 2026 Kamlesh Shinde
-            </div>
+          </div>
+
+          <!-- Right: hand image (hidden on mobile) -->
+          <div class="contact-hand">
+            <img src="img/hand.png" alt="" draggable="false">
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer  class="site-footer">
+   
+  <div class="footer-logo">
+      <img src="img/kamleshlogo.png" alt="Kamlesh Logo">
+ </div>
+  <div class="footer-content">
+
+    
+
+    <!-- Center: Information -->
+    <div class="footer-info">
+      <strong>Kamlesh Shinde</strong>
+      <p>Computer Engineering Student · Full Stack Developer</p>
+     <div class="footer-right">
+       <div class="footer-socials">
+        <a href="https://www.github.com/kamlesh-162" target="_blank" rel="noopener" class="footer-social" aria-label="GitHub">
+          <img src="img/github (1).png" alt="GitHub">
+        </a>
+
+        <a href="https://www.linkedin.com/in/kamlesh-shinde-57b35b283/" target="_blank" rel="noopener" class="footer-social" aria-label="LinkedIn">
+          <img src="img/linkedin (1).png" alt="LinkedIn">
+        </a>
+
+        <a href="https://leetcode.com/u/kamlesh162/" target="_blank" rel="noopener" class="footer-social" aria-label="LeetCode">
+          <img src="img/icons8-leetcode-24.png" alt="LeetCode">
+        </a>
+
+        <a href="mailto:kamleshshinde162@gmail.com" class="footer-social" aria-label="Email">
+          <img src="img/email.png" alt="Email">
+        </a>
+       </div>
+
+       <a href="#home" class="footer-back">Back to top ↑</a>
+     </div>
+       <div class="footer-bottom">
+        © 2026 Kamlesh Shinde
+       </div>
+    </div>
+
+   
+   
+
+  </div>
+
+  
+</footer>
+  <section class="reveal-section">
+  <h1>Kamlesh</h1>
+  
+  </section>
+
+
 
   <script src="script.js"></script>
 </body>
-
 </html>
