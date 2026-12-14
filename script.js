@@ -1,3 +1,4 @@
+
 /* =============================================
    KAMLESH SHINDE — PORTFOLIO SCRIPT
    Plane.so-inspired: minimal, clean
@@ -5,10 +6,188 @@
 
 'use strict';
 
-// ── Prevent scroll restore on refresh ──────────────
+// ── Prevent scroll restore on refresh (preserve explicit URL #hash) ──
+const initialHashTarget = (() => {
+  try {
+    return window.location.hash ? document.querySelector(window.location.hash) : null;
+  } catch (e) {
+    return null;
+  }
+})();
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.scrollTo(0, 0);
-window.addEventListener('load', () => window.scrollTo(0, 0));
+if (!initialHashTarget) window.scrollTo(0, 0);
+
+
+// ── Variable-Speed Smooth Scroll (Slow → Normal → Slow) ──
+let lenis = null;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (typeof Lenis === 'function' && !prefersReducedMotion) {
+  const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+  const smoothstep = (edge0, edge1, x) => {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  // Slightly slow at start (0-12%), normal in middle (12-85%), slightly slow at bottom (85-100%)
+  const TOP_END = 0.12;
+  const BOTTOM_START = 0.85;
+  const MIN_SPEED = 0.68;
+  const MAX_SPEED = 1.05;
+  const MIN_LERP = 0.09;
+  const MAX_LERP = 0.14;
+
+  const getScrollProfile = (progress) => {
+    const rampUp = smoothstep(0, TOP_END, progress);
+    const rampDown = 1 - smoothstep(BOTTOM_START, 1, progress);
+    const midWeight = Math.min(rampUp, rampDown);
+    return {
+      speed: MIN_SPEED + (MAX_SPEED - MIN_SPEED) * midWeight,
+      lerp: MIN_LERP + (MAX_LERP - MIN_LERP) * midWeight,
+    };
+  };
+
+  let deltaRemainder = 0;
+
+  lenis = new Lenis({
+    smoothWheel: true,
+    lerp: MIN_LERP,
+    virtualScroll: (e) => {
+      if (!e.event || !e.event.type.includes('wheel') || e.deltaY === 0) return;
+
+      const limit = lenis.limit;
+      const progress = limit > 0 ? clamp(lenis.targetScroll / limit, 0, 1) : 0;
+      const { speed, lerp } = getScrollProfile(progress);
+
+      lenis.options.lerp = lerp;
+
+      if (deltaRemainder !== 0 && Math.sign(e.deltaY) !== Math.sign(deltaRemainder)) {
+        deltaRemainder = 0;
+      }
+
+      const scaled = e.deltaY * speed + deltaRemainder;
+      const whole = Math.trunc(scaled);
+      deltaRemainder = scaled - whole;
+      // Preserve non-zero micro-delta so Lenis prevents native wheel scroll while accumulating <1px
+      e.deltaY = whole !== 0 ? whole : Math.sign(scaled) * 0.001;
+    },
+  });
+
+  const lenisRaf = (time) => {
+    lenis.raf(time);
+    requestAnimationFrame(lenisRaf);
+  };
+  requestAnimationFrame(lenisRaf);
+
+  // Slow-fast-slow easing for in-page anchor jumps
+  const easeInOutQuart = (t) =>
+    t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+  const getHeaderOffset = () => {
+    const hdr = document.getElementById('main-header');
+    return hdr ? -hdr.offsetHeight : 0;
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const isTop = href === '#home' || href === '#top';
+      const target = isTop ? 0 : document.querySelector(href);
+      if (!isTop && !target) return;
+
+      e.preventDefault();
+      lenis.scrollTo(target, {
+        offset: isTop ? 0 : getHeaderOffset(),
+        duration: 1.1,
+        easing: easeInOutQuart,
+      });
+    });
+  });
+}
+
+window.addEventListener('load', () => {
+  if (lenis) lenis.resize();
+  if (!initialHashTarget) {
+    window.scrollTo(0, 0);
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+  } else if (!document.querySelector('.loader') || prefersReducedMotion) {
+    const hdr = document.getElementById('main-header');
+    const offset = hdr ? -hdr.offsetHeight : 0;
+    if (lenis) {
+      lenis.scrollTo(initialHashTarget, { offset, immediate: true, force: true });
+    }
+  }
+});
+
+
+// ── Intro Loader Lock & Hero Marquee Scale ──────────
+const loaderEl = document.querySelector('.loader');
+if (loaderEl && !prefersReducedMotion) {
+  if (lenis) lenis.stop();
+  setTimeout(() => {
+    document.documentElement.classList.remove('lock');
+    if (lenis) {
+      lenis.start();
+      lenis.resize();
+      if (initialHashTarget) {
+        const hdr = document.getElementById('main-header');
+        lenis.scrollTo(initialHashTarget, {
+          offset: hdr ? -hdr.offsetHeight : 0,
+          duration: 1.0,
+        });
+      }
+    } else if (initialHashTarget) {
+      initialHashTarget.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, 2850);
+} else {
+  document.documentElement.classList.remove('lock');
+}
+
+const heroMarquee = document.querySelector('.hero .marquee');
+const growEls = document.querySelectorAll('[data-grow]');
+
+if ((heroMarquee || growEls.length) && !prefersReducedMotion) {
+  const updateScrollEffects = () => {
+    const vh = window.innerHeight || 1;
+    const clamp01 = (n) => Math.max(0, Math.min(1, n));
+
+    if (heroMarquee) {
+      const progress = clamp01(window.scrollY / vh);
+      heroMarquee.style.transform = `scale(${1 + 0.5 * progress})`;
+    }
+
+    growEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const t = clamp01((vh - r.top) / (vh * 0.6));
+      el.style.transform = `scale(${0.6 + 0.4 * t})`;
+    });
+  };
+
+  if (lenis) {
+    lenis.on('scroll', updateScrollEffects);
+  } else {
+    let scrollQueued = false;
+    window.addEventListener('scroll', () => {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(() => {
+        scrollQueued = false;
+        updateScrollEffects();
+      });
+    }, { passive: true });
+  }
+  window.addEventListener('resize', updateScrollEffects, { passive: true });
+  updateScrollEffects();
+}
+
+// Keep Lenis scroll limits synced when FAQ accordions toggle
+document.querySelectorAll('#faq details').forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (lenis) lenis.resize();
+  });
+});
 
 
 // ── Header: add .scrolled class on scroll ──────────
@@ -19,6 +198,81 @@ if (mainHeader) {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+
+// ── Theme Toggle (Light / Dark) ─────────────────────
+const themeToggle = document.getElementById('themeToggle');
+const rootEl = document.documentElement;
+
+const syncThemeUI = (isDark) => {
+  if (!themeToggle) return;
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+};
+
+syncThemeUI(rootEl.getAttribute('data-theme') === 'dark');
+
+if (themeToggle) {
+  const applyTheme = (nextDark) => {
+    if (nextDark) {
+      rootEl.setAttribute('data-theme', 'dark');
+    } else {
+      rootEl.removeAttribute('data-theme');
+    }
+    syncThemeUI(nextDark);
+    try {
+      localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+    } catch (e) {}
+  };
+
+  themeToggle.addEventListener('click', () => {
+    const nextDark = rootEl.getAttribute('data-theme') !== 'dark';
+
+    themeToggle.classList.remove('is-animating');
+    void themeToggle.offsetWidth;
+    themeToggle.classList.add('is-animating');
+
+    if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
+      applyTheme(nextDark);
+      return;
+    }
+
+    const rect = themeToggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    rootEl.classList.add('theme-animating');
+    const transition = document.startViewTransition(() => {
+      applyTheme(nextDark);
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 600,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {});
+
+    transition.finished.finally(() => {
+      rootEl.classList.remove('theme-animating');
+    });
+  });
 }
 
 
@@ -102,76 +356,13 @@ if (sections.length && navLinks.length) {
         navLinks.forEach(link => {
           const isActive = link.getAttribute('href') === '#' + entry.target.id;
           link.style.fontWeight = isActive ? '600' : '';
-          link.style.color = isActive ? 'var(--text-primary)' : '';
+          link.style.color = isActive ? 'var(--text-1)' : '';
         });
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
 
   sections.forEach(s => sectionObserver.observe(s));
-}
-
-
-// ── Dino Easter Egg ─────────────────────────────────
-const dinoOuter = document.getElementById('dinoOuter');
-const dinoInner = document.getElementById('dinoInner');
-const dinoImg   = document.getElementById('dino');
-
-if (dinoOuter && dinoInner && dinoImg) {
-  const frames = [
-    'img/Dion/T1.png', 'img/Dion/T2.png',
-    'img/Dion/T1.png', 'img/Dion/T2.png',
-    'img/Dion/T1.png', 'img/Dion/T2.png',
-    'img/Dion/T1.png', 'img/Dion/T2.png',
-    'img/Dion/T1.png', 'img/Dion/T2.png',
-    'img/Dion/T1.png', 'img/Dion/T4.png'
-  ];
-  frames.forEach(src => { const i = new Image(); i.src = src; });
-
-  let x = 0, dir = 1, frame = 0, lastTime = 0, lastFrame = 0;
-  let jumping = false, jumpTimer;
-  const SPEED = 85, FRAME_DELAY = 160;
-
-  function animateDino(time) {
-    const maxX = Math.max(0, dinoInner.clientWidth - dinoImg.offsetWidth);
-    if (lastTime === 0) lastTime = time;
-    const delta = Math.min((time - lastTime) / 1000, 0.05);
-    lastTime = time;
-
-    if (maxX > 0) {
-      x += dir * SPEED * delta;
-      if (x >= maxX) { x = maxX; dir = -1; }
-      else if (x <= 0) { x = 0; dir = 1; }
-    }
-    dinoImg.style.left = x + 'px';
-    dinoInner.classList.toggle('facing-left', dir === -1);
-
-    if (!jumping && time - lastFrame >= FRAME_DELAY) {
-      frame = (frame + 1) % frames.length;
-      dinoImg.src = frames[frame];
-      lastFrame = time;
-    }
-    requestAnimationFrame(animateDino);
-  }
-
-  dinoOuter.addEventListener('pointerdown', () => {
-    if (jumping) return;
-    jumping = true;
-    dinoInner.classList.add('jumping');
-    clearTimeout(jumpTimer);
-    jumpTimer = setTimeout(() => {
-      dinoInner.classList.remove('jumping');
-      jumping = false;
-    }, 500);
-  });
-
-  window.addEventListener('resize', () => {
-    const maxX = Math.max(0, dinoInner.clientWidth - dinoImg.offsetWidth);
-    x = Math.min(x, maxX);
-    dinoImg.style.left = x + 'px';
-  });
-
-  requestAnimationFrame(animateDino);
 }
 
 

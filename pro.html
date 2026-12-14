@@ -12,6 +12,15 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="shortcut icon" href="img/arr.png" type="image/x-icon">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -38,8 +47,16 @@
           </ul>
         </nav>
         <a href="#contact" class="nav-cta">Let's Talk</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
         <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-        <button class="menu-toggle" >O</button>
 
       </div>
     </div>
@@ -48,7 +65,7 @@
   <main class="mainp">
 
     <!-- ═══════════════ HERO ═══════════════ -->
-    <section class="projects-hero">
+    <section class="projects-hero" id="home">
       <div class="wrap">
         
         <h1>Projects I've built.</h1>
@@ -214,7 +231,7 @@
 
           <!-- Right: hand image (hidden on mobile) -->
           <div class="contact-hand">
-            <img src="img/hand.png" alt="" draggable="false">
+            <img src="img/landimg.png" alt="" draggable="false">
           </div>
         </div>
       </div>
@@ -222,13 +239,6 @@
   </section>
 
   </main>
-
-  <!-- Dino -->
-  <!-- <div class="dino-outer" id="dinoOuter" role="presentation" aria-hidden="true">
-    <div class="dino-inner" id="dinoInner">
-      <img id="dino" src="img/Dion/T1.png" alt="" class="dino" draggable="false">
-    </div>
-  </div> -->
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
   
@@ -283,6 +293,7 @@
   
   </section>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
