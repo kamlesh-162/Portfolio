@@ -662,15 +662,15 @@ nav ul a:hover { background: var(--bg-2); }
     height: auto;
     min-height: 100vh;
     min-height: 100svh;
-    padding-top: 92px;
+    padding-top: 72px;
   }
   .hero-mid {
     grid-template-columns: 1fr;
     gap: 18px;
     align-content: start;
     align-items: start;
-    padding-top: clamp(48px, 10vh, 96px);
-    padding-bottom: 28px;
+    padding-top: 12px;
+    padding-bottom: 20px;
   }
   .headline {
     grid-column: 1;
@@ -696,7 +696,10 @@ nav ul a:hover { background: var(--bg-2); }
 
 @media (max-width: 480px) {
   .hero {
-    padding-top: 80px;
+    padding-top: 64px;
+  }
+  .hero-mid {
+    padding-top: 10px;
   }
   .headline {
     font-size: clamp(2.25rem, 9.5vw, 3rem);
